@@ -18,9 +18,10 @@ class ContactController extends Controller
         $this->company = $company;
     }
 
-    public function index(CompanyRepository $company, Request $request){
+    public function index(){
 
-    $companies = $company->pluck();
+
+    $companies = $this->company->pluck();
 
     // $contacts = Contact::orderBy('company_id')->orderBy('id')->paginate(10);
 
