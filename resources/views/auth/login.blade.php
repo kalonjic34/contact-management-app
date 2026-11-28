@@ -31,6 +31,13 @@
                             </div>
                             @enderror
                         </div>
+                        <div class="mb-3 d-flex justify-content-between align-items-center">
+                            <div class="custom-control custom-checkbox">
+                                <input type="checkbox" name="remember" value="true" class="custom-control-input" id="customCheck1">
+                                <label class="custom-control-label text-black-50" for="customCheck1">Remember me</label>
+                            </div>
+                            <a href="{{ route('password.request') }}">Forget your password?</a>
+                        </div>
                         <div class="mt-4 d-grid">
                             <button type="submit" class="btn btn-block btn-primary">Sign in</button>
                             <div class="text-center py-4 text-muted">
