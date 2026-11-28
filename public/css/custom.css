@@ -20,7 +20,7 @@ body {
 }
 
 .navbar-light .navbar-nav .active>.nav-link {
-    color: #635bdb;
+	color: #635bdb;
 }
 
 .navbar-light .navbar-nav .nav-link {
@@ -77,13 +77,13 @@ body {
 }
 
 .btn-circle {
-  width: 30px;
-  height: 30px;
-  text-align: center;
-  padding: 6px 0;
-  font-size: 12px;
-  line-height: 1.428571429;
-  border-radius: 15px;
+	width: 30px;
+	height: 30px;
+	text-align: center;
+	padding: 6px 0;
+	font-size: 12px;
+	line-height: 1.428571429;
+	border-radius: 15px;
 }
 
 ul.pagination {
@@ -91,16 +91,33 @@ ul.pagination {
 }
 
 .card-title {
-    color: #fff;
-    background: #303b59;
-    padding: 16px 20px;
+	color: #fff;
+	background: #303b59;
+	padding: 16px 20px;
 }
 
 .footer {
-	background-color: #303b59; 
+	background-color: #303b59;
 	color: #f3f5fb;
 }
 
 .footer a {
 	color: #c9cdef;
+}
+
+.auth-wrapper {
+	min-height: 92vh;
+}
+
+.auth-wrapper h1 {
+	font-size: 1.5em;
+	font-weight: 700;
+	color: #6c757d;
+	letter-spacing: 1px;
+	text-align: center;
+	text-transform: uppercase;
+}
+
+.auth-wrapper .form-label {
+	color: #6c757d;
 }
