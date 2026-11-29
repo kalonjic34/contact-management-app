@@ -2,32 +2,28 @@
 
 namespace App\Http\Controllers;
 
-use App\Repositories\CompanyRepository;
 use App\Models\Contact;
 use App\Http\Requests\ContactRequest;
+use App\Models\Company;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
 
 class ContactController extends Controller
 {
 
-    // protected $company;
-
-    public function __construct(protected CompanyRepository $company)
-    {
-        $this->company = $company;
+    protected function availableCompanies(){
+        return Company::orderBy('name')->pluck('name','id');
     }
 
-    public function index(){
+    public function index(){    
 
-
-    $companies = $this->company->pluck();
+    $companies = $this->availableCompanies();
 
     // $contacts = Contact::orderBy('company_id')->orderBy('id')->paginate(10);
 
         $contactsCollection = Contact::query()
             ->filterByCompany('company_id')
-            ->allowedSorts(['first_name', 'last_name', 'email'], 'first_name')
+            ->allowedSorts(['first_name', 'last_name', 'email', 'id'], 'id', 'desc')
             ->allowedSearch('first_name', 'last_name', 'email')
             ->allowedTrash()
             ->get();
@@ -45,7 +41,7 @@ class ContactController extends Controller
     public function create(){
 
         // dd(request()->fullUrl());
-        $companies = $this->company->pluck();
+        $companies = $this->availableCompanies();
         $contact = new Contact();
 
         return view('contacts.create', compact('companies', 'contact'));
@@ -58,7 +54,7 @@ class ContactController extends Controller
     }
     public function edit(Request $request, int $id){
 
-    $companies = $this->company->pluck();
+    $companies = $this->availableCompanies();
 
     $contact = Contact::findOrFail($id);
     
@@ -74,7 +70,7 @@ class ContactController extends Controller
     }
 
     public function store(ContactRequest $request){
-        Contact::create($request->all());
+        $request->user()->contacts()->create($request->all());
 
         return redirect()->route('contacts.index')->with('message','Contact added successfully');
     }
