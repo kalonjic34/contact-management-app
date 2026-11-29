@@ -25,17 +25,23 @@ trait AllowedSort{
         return str_starts_with($sortBy, '-') ? substr($sortBy, 1) : $sortBy;
     }
 
-    public function scopeAllowedSorts(Builder $query, array $columns, ?string $defaultColumn = null): Builder
+    public function scopeAllowedSorts(
+        Builder $query,
+        array $columns,
+        ?string $defaultColumn = null,
+        string $defaultDirection = 'asc'
+    ): Builder
     {
         if ($columns === []) {
             return $query;
         }
 
         $defaultColumn = in_array($defaultColumn, $columns, true) ? $defaultColumn : $columns[0];
+        $defaultDirection = strtolower($defaultDirection) === 'desc' ? 'desc' : 'asc';
         $column = $this->parseSortColumn();
 
         if (!in_array($column, $columns, true)) {
-            return $query->orderBy($defaultColumn);
+            return $query->orderBy($defaultColumn, $defaultDirection);
         }
 
         return $query->orderBy($column, $this->parseSortDirection());
