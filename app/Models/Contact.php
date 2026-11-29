@@ -26,5 +26,8 @@ class Contact extends Model
         return $this->hasMany(Task::class);
     }
 
-
+    
+    function user(){
+        return $this->belongsTo(User::class);
+    }
 }
