@@ -3,9 +3,14 @@
 
 namespace App\Models\Scopes;
 
+use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 
 trait AllowedFilterSearch{
+
+    function scopeForUser(Builder $query, User $user){
+        return $query->where('user_id', $user->getKey());
+    }
 
         function scopeFilterByCompany(Builder $query, ...$keys){
         foreach($keys as $key){
