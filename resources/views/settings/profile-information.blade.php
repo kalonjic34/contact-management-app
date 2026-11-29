@@ -6,53 +6,61 @@
   <main class="py-5">
     <div class="container">
       <div class="row">
-        <div class="col-md-3">
-          <div class="card">
-            <div class="card-header">
-              Account settings
-            </div>
-            <div class="list-group list-group-flush">
-              <a href="profile.html" class="list-group-item list-group-item-action active">Profile details</span></a>
-              <a href="password.html" class="list-group-item list-group-item-action">Password settings</span></a>
-              <a href="#" class="list-group-item list-group-item-action">Import & Export</span></a>
-            </div>
-          </div>
-        </div>
+        @include('settings._sidenav')
 
         <div class="col-md-9">
-          <div class="card">
+          {{ session('status') }}
+          <form action="{{ route('user-profile-information.update') }}" method="POST">
+            @csrf
+            @method('PUT')
+            <div class="card">
             <div class="card-header card-title">
               <strong>Update your profile</strong>
             </div>
             <div class="card-body">
               <div class="row">
                 <div class="col-md-8">
+                  @if (session('status')=='profile-information-updated')
+                  <div class="alert alert-success">
+                    Profile has been updated
+                  </div>
+            
+                  @endif
                   <div class="form-group">
                     <label for="name">Full name</label>
-                    <input type="text" name="name" id="name" class="form-control is-invalid">
-                    <div class="invalid-feedback">
-                      Please enter your name.
-                    </div>
+                    <input type="text" name="name" id="name" value="{{ old('name', $user->name) }}" class="form-control @error('name') is-invalid @enderror">
+                      @error('name')
+                        <div class="invalid-feedback">
+                            {{ $message }}
+                        </div>
+                      @enderror
                   </div>
                   <div class="form-group">
                     <label for="email">Email address</label>
-                    <input type="email" name="email" id="email" class="form-control">
+                    <input type="email" name="email" id="email" value="{{ old('email', $user->email) }}" class="form-control @error('email') is-invalid @enderror">
+                    @error('email')
+                        <div class="invalid-feedback">
+                            {{ $message }}
+                        </div>
+                    @enderror
                   </div>
                   <div class="form-group">
                     <label for="phone">Phone number</label>
-                    <input type="text" name="phone" id="phone" class="form-control">
+                    <input type="text" name="phone" id="phone" value="{{ old('phone', $user->phone) }}" class="form-control ">
                   </div>
                   <div class="form-group">
                     <label for="company">Company</label>
-                    <input type="text" name="company" id="company" class="form-control">
+                    <input type="text" name="company" id="company" value="{{ old('company', $user->company) }}" class="form-control">
                   </div>
                   <div class="form-group">
                     <label for="country">Country</label>
-                    <input type="text" name="country" id="country" class="form-control">
+                    <input type="text" name="country" id="country" value="{{ old('country', $user->country) }}" class="form-control">
                   </div>
                   <div class="form-group">
                     <label for="address">Address</label>
-                    <textarea name="address" id="address" rows="2" class="form-control"></textarea>
+                    <textarea name="address" id="address" rows="2" class="form-control">
+                      {{ old('address', $user->address) }}
+                    </textarea>
                   </div>
                 </div>
                 <div class="offset-md-1 col-md-3">
@@ -88,6 +96,7 @@
               </div>
             </div>
           </div>
+          </form>
         </div>
       </div>
     </div>
