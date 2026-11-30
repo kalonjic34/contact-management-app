@@ -71,8 +71,14 @@
           <select name="company_id" id="company_id" class="form-control @error('company_id') is-invalid @enderror">
             
             <option value="">Select Company</option>
-            @foreach ($companies as $id => $name)
-                <option value="{{ $id }}" @selected($id == old('company_id',$contact->company_id))>{{ $name }}</option>                
+            @foreach ($companies as $id => $companyOption)
+                @php
+                    $companyId = is_object($companyOption) ? $companyOption->id : $id;
+                    $companyName = is_object($companyOption) ? $companyOption->name : $companyOption;
+                @endphp
+                <option value="{{ $companyId }}" @selected($companyId == old('company_id', $contact->company_id))>
+                    {{ $companyName }}
+                </option>
             @endforeach
           </select>
           @error('company_id')
