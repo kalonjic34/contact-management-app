@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Storage;
 
 #[Fillable(['name', 'email', 'password','phone','company','country','address','profile_picture'])]
 #[Hidden(['password', 'remember_token'])]
@@ -35,5 +36,9 @@ class User extends Authenticatable
 
     public function contacts(){
         return $this->hasMany(Contact::class);
+    }
+
+    public function profilePictureUrl(){
+        return $this->profile_picture && Storage::exists($this->profile_picture) ? Storage::url($this->profile_picture):"https://via.placeholder.com/150x150";
     }
 }
