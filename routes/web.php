@@ -10,6 +10,7 @@ use App\Http\Controllers\Settings\ProfileController;
 use App\Http\Controllers\TagController;
 use App\Http\Controllers\WelcomeController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
 
 
 Route::get('/',WelcomeController::class);
@@ -37,4 +38,9 @@ Route::middleware(['auth'])->group(function(){
 
     Route::resource('/contacts.notes',ContactNoteController::class)->shallow();
 
+
+});
+
+Route::get('/download', function(){
+    return Storage::download('profile.png');
 });
