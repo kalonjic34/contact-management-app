@@ -18,7 +18,7 @@
                       </div>
                       <div class="col">
                         <div class="input-group mb-3">
-                          <input type="text"name="search" value="{{request()->query('search')}}" id="search-input" class="form-control" placeholder="Find someone..." aria-label="Find someone..." aria-describedby="button-addon2">
+                          <input type="text"name="search" value="{{request()->query('search')}}" id="search-input" class="form-control" placeholder="Search..." aria-label="Search" aria-describedby="button-addon2">
                           <div class="input-group-append">
                             @if (request()->filled('search') || request()->filled('company_id'))
                                 <button class="btn btn-outline-secondary" id="reset-filter-btn" type="button">
