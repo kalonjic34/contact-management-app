@@ -12,33 +12,21 @@
                 <div class="card-header bg-white border-0 py-4 px-4">
                   <div class="d-flex align-items-center justify-content-between">
                     <div>
-                      <h2 class="mb-1">Your Companies
+                      <h2 class="mb-1">Companies
                         @if (request()->query('trash'))
                           <small class="text-muted">(In Trash)</small>
                         @endif
                       </h2>
-                      <small class="text-muted">Manage your contacts with ease</small>
+                      <small class="text-muted">Manage company details and their associated contacts.</small>
                     </div>
                     <div>
-                      <a href="{{ route('companies.create') }}" class="btn btn-success rounded-pill px-3"><i class="fa fa-plus-circle"></i> Add New</a>
+                      <a href="{{ route('companies.create') }}" class="btn btn-success rounded-pill px-3"><i class="fa fa-plus-circle"></i> Add Company</a>
                     </div>
                   </div>
                 </div>
               <div class="card-body p-4 pt-0">
-                {{-- @include('companies._filter') --}}
-                @if ($message = session('message'))
-                  <div class="alert alert-success border-0 rounded-pill px-3 py-2 mb-3 d-flex align-items-center justify-content-between">
-                    <span>{{ $message }}</span>
-                    @if ($undoRoute=session('undoRoute'))
-                      <form action="{{ $undoRoute }}" method="POST" style="display: inline">
-                        @csrf
-                        @method('delete')
-                        <button class="btn btn-link p-0 text-success">Undo</button>
-                      </form>
-                    @endif
-                  </div>
-
-                  @endif
+                @include('shared.filter',['filterDropdown'=>'contacts._company-selection'])
+                  @include('shared.flash')
                 <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0 rounded overflow-hidden">
                   <thead class="table-light">
@@ -47,7 +35,7 @@
                       <th scope="col">{!! sortable('Name') !!}</th>
                       <th scope="col">{!! sortable('website') !!}</th>
                       <th scope="col">{!! sortable('Email') !!}</th>
-                      <th scope="col">Companies</th>
+                      <th scope="col">Contacts</th>
                       <th scope="col" class="text-end">Actions</th>
                     </tr>
                   </thead>
@@ -58,7 +46,7 @@
                     @forelse ($companies as $index => $company )
                       @include('companies._company',['company'=>$company, 'index'=>$index]) 
                     @empty
-                      @include('companies._empty')
+                      @include('shared.empty',['numCol'=>6])
                     @endforelse           
 
                     {{-- @each('contacts._contact', $contacts, 'contact','contacts._empty') --}}
