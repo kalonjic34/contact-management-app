@@ -9,3 +9,7 @@ function sortable($label, $column= null){
     return "<a href='{$url}' class='sortable'>{$label}</a>";
 
 }
+
+    function get_undo_route($name, $resource){
+        return request()->missing('undo')? route($name,[$resource->id,'undo'=>true]):null;
+    }
