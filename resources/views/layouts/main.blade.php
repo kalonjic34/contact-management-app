@@ -28,8 +28,8 @@
         <div class="collapse navbar-collapse" id="navbar-toggler">
           <ul class="navbar-nav">
             @if (Auth::check())
-              <li class="nav-item"><a href="#" class="nav-link">Organizations</a></li>
-            <li class="nav-item active"><a href="#" class="nav-link">People</a></li>
+              <li class="nav-item @if(request()->is('companies.*')) active @endif"><a href="{{ route('companies.index') }}" class="nav-link">Companies</a></li>
+            <li class="nav-item @if(request()->is('contacts.*')) active @endif"><a href="{{ route('contacts.index') }}" class="nav-link">Contacts</a></li>
           
             @endif
             </ul>
@@ -47,7 +47,7 @@
                 <a class="dropdown-item" href="{{ route('user-profile-information.edit') }}">Profile</a>
                 <form method="POST" style="display: inline" action="{{ route('logout') }}">
                     @csrf
-                    <button class="dropdown-item">logout</button>
+                    <button class="dropdown-item">Log out</button>
                 </form>
               </div>
             </li>
