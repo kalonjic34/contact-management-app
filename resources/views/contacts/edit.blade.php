@@ -1,6 +1,6 @@
 @extends('layouts.main')
 
-@section('title','Linkora | Edit someone')
+@section('title','Linkora | Edit Contact')
 
 @section('content')
     
@@ -11,7 +11,7 @@
           <div class="col-md-8">
             <div class="card">
               <div class="card-header card-title">
-                <strong>Edit Someone</strong>
+                <strong>Edit Contact</strong>
               </div>           
               <div class="card-body">
                 <form action="{{ route('contacts.update', $contact->id) }}" method="POST">
