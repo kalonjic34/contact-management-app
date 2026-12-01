@@ -83,12 +83,8 @@ class ContactController extends Controller
     $redirect = request()->query('redirect');
     return ($redirect? redirect()->route($redirect): back())
     ->with('message','Contact deleted successfully')
-    ->with('undoRoute',$this->get_undo_route('contacts.restore',$contact));
+    ->with('undoRoute',get_undo_route('contacts.restore',$contact));
     
-    }
-
-    public function get_undo_route($name, $resource){
-        return request()->missing('undo')? route($name,[$resource->id,'undo'=>true]):null;
     }
 
     public function restore(int $id){
@@ -98,7 +94,7 @@ class ContactController extends Controller
 
     return back()
     ->with('message','Contact has restored successfully')
-    ->with('undoRoute',$this->get_undo_route('contacts.destroy',$contact));
+    ->with('undoRoute',get_undo_route('contacts.destroy',$contact));
     
     }
     public function forceDelete(Contact $contact){
