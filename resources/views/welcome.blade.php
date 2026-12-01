@@ -22,7 +22,7 @@
             </div>
             <div class="col-lg-4">
                 <h3>Smart organisation</h3>
-                <p>Group people, add context, and find what you need in seconds with tags and quick filters.</p>
+                <p>Organize contacts, link them to companies, and find details quickly with tags and filters.</p>
             </div>
             <div class="col-lg-4">
                 <h3>Helpful reminders</h3>
