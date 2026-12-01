@@ -1,6 +1,6 @@
 @extends('layouts.main')
 
-@section('title','Linkora | Edit company')
+@section('title','Linkora | Edit Company')
 
 @section('content')
     
