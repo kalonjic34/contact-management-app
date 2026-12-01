@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Company;
+use App\Http\Requests\CompanyRequest;
 use Illuminate\Http\Request;
 
 class CompanyController extends Controller
@@ -11,7 +13,14 @@ class CompanyController extends Controller
      */
     public function index()
     {
-        //
+        $companies = Company::query()
+            ->allowedTrash()
+            ->allowedSorts(['name', 'website', 'email', 'id'], 'id', 'desc')
+            ->allowedSearch('name', 'website', 'email')
+            ->withCount('contacts')
+            ->paginate(5);
+
+        return view('companies.index', compact('companies'));
     }
 
     /**
@@ -19,46 +28,71 @@ class CompanyController extends Controller
      */
     public function create()
     {
-        //
+        $company =new Company();
+        return view('companies.create', compact('company'));
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(CompanyRequest $request)
     {
-        //
+        $request->user()->companies()->create($request->validated());
+        return redirect()->route('companies.index')->with('message','Company has been added');
+        
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Company $company)
     {
-        //
+        return view('companies.show', compact('company'));
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Company $company)
     {
-        //
+        return view('companies.edit',compact('company'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(CompanyRequest $request, Company $company)
     {
-        //
+        $company->update($request->validated());
+        return redirect()->route('companies.index')->with('message', 'Company has been updated');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Company $company)
     {
-        //
+        $company->delete();
+
+        $redirect = request()->query('redirect');
+        return ($redirect? redirect()->route($redirect):back())
+            ->with('message','Company has been moved to the trash')
+            ->with('undoRoute',get_undo_route('companies.restore',$company));
     }
+    public function restore(Company $company)
+    {
+        $company->restore();
+
+        return back()
+            ->with('message','Company has been restored from the trash')
+            ->with('undoRoute',get_undo_route('companies.destroy',$company));
+    }
+    public function forceDelete(Company $company)
+    {
+        $company->forceDelete();
+
+        return back()
+            ->with('message','Company has been removed');
+    }
+
 }
