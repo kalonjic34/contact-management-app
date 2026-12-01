@@ -1,6 +1,6 @@
 @extends('layouts.main')
 
-@section('title','Linkora | Add someone')
+@section('title','Linkora | Add Contact')
 
 @section('content')
     
@@ -11,7 +11,7 @@
           <div class="col-md-8">
             <div class="card">
               <div class="card-header card-title">
-                <strong>Add Someone</strong>
+                <strong>Add Contact</strong>
               </div>           
               <div class="card-body">
                 <form action="{{ route('contacts.store') }}" method="POST">
