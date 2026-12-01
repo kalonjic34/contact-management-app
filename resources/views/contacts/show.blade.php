@@ -10,7 +10,7 @@
           <div class="col-md-8">
             <div class="card">
               <div class="card-header card-title">
-                <strong>People Profile</strong>
+                <strong>Contact Details</strong>
               </div>           
               <div class="card-body">
                 <div class="row">
@@ -59,11 +59,9 @@
                     <div class="form-group row mb-0">
                       <div class="col-md-9 offset-md-3">
                           <a href="{{ route('contacts.edit',$contact->id) }}" class="btn btn-info">Edit</a>
-                          <form action="{{ route('contacts.destroy',['contact'=> $contact->id, 'redirect'=>'contacts.index']) }}" method="POST" style="display: inline">
-                    @csrf
-                    @method('delete')
-                <button type="submit" href="#" class="btn btn-outline-danger" title="Delete">Delete<i class="fa fa-times"></i></button>
-            </form>
+                          @include('shared.buttons.destroy',['action'=> route('contacts.destroy',['contact'=> $contact->id, 'redirect'=>'contacts.index']),
+                          'buttonStyle' =>'default'
+                          ])
                           <a href="{{ route('contacts.index') }}" class="btn btn-outline-secondary">Cancel</a>
                       </div>
                     </div>
